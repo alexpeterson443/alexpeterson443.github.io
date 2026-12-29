@@ -694,6 +694,39 @@ html[data-size="xlarge"] .textsize { color: var(--gold); background: var(--gold-
 }
 .empty strong { display: block; margin-bottom: 0.3rem; color: var(--ink); font-weight: 620; }
 
+/* Break screen: replaces the whole page while UWM has no menus posted. */
+
+.on-break .shell, .on-break .hours, .on-break .skip { display: none; }
+
+.break {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - var(--appbar) - 13rem);
+  min-height: calc(100svh - var(--appbar) - 13rem);
+  padding: 2rem var(--pad) 0;
+  text-align: center;
+}
+.break h1 { margin: 1.6rem 0 0.5rem; font-size: 2.1rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; }
+.break p { margin: 0; max-width: 25rem; color: var(--ink-2); }
+.break-link {
+  margin-top: 1.4rem;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  color: var(--gold);
+  background: var(--gold-wash);
+  border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+  border-radius: 999px;
+  text-decoration: none;
+}
+.break-art { width: min(72vw, 19rem); height: auto; stroke: none; }
+.break-dome { fill: var(--gold-bright); }
+.break-knob, .break-plate { fill: var(--gold); }
+.break-cap { fill: #fff; stroke: var(--line); stroke-width: 1.5; }
+.break-snow { stroke: var(--ink-3); stroke-width: 2; }
+body:not(.is-winter) .break-snow, body:not(.is-winter) .break-cap { display: none; }
+
 .skeleton { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
 .skeleton div {
   height: 5.2rem;
