@@ -219,10 +219,15 @@ def order_key(slug):
 
 
 def fetch_location(school, weeks, start):
-    """Return (by_date, images) for one location."""
+    """Return (by_date, images, answered) for one location.
+
+    `answered` is True once any week comes back with a "days" list, even an
+    empty one. It tells "UWM posted nothing" apart from "the API changed".
+    """
     slug = school["slug"]
     by_date = {}
     images = []
+    answered = False
     for week in range(weeks):
         week_start = start + dt.timedelta(weeks=week)
         for meal in menu_types(school):
@@ -232,6 +237,7 @@ def fetch_location(school, weeks, start):
             )
             print(f"  {slug}: {meal} week of {week_start}", file=sys.stderr)
             payload = get_json(url)
+            answered = answered or isinstance(payload.get("days"), list)
             for day in payload.get("days") or []:
                 date = day.get("date")
                 if not date:
@@ -244,7 +250,7 @@ def fetch_location(school, weeks, start):
                 # boards repeat every day, so keep the first set we see.
                 if not images:
                     images = day_images(day)
-    return by_date, images
+    return by_date, images, answered
 
 
 def main():
@@ -269,6 +275,7 @@ def main():
     os.makedirs(images_dir, exist_ok=True)
 
     locations = []
+    any_answered = False
     written_days = 0
     written_items = 0
     fresh_day_files = set()
@@ -278,7 +285,8 @@ def main():
         slug = school.get("slug")
         if not slug:
             continue
-        by_date, images = fetch_location(school, args.weeks, start)
+        by_date, images, answered = fetch_location(school, args.weeks, start)
+        any_answered = any_answered or answered
 
         entry = {
             "slug": slug,
@@ -329,8 +337,13 @@ def main():
 
         locations.append(entry)
 
-    if not any(loc["kind"] != "none" for loc in locations):
-        raise SystemExit("no menu data returned; refusing to overwrite existing files")
+    # Over campus breaks UWM posts no menus at all, and that is a normal result:
+    # publish it so the site stops showing last week's food. Failed requests
+    # already exited in get_json; this catches a reply that isn't menu data.
+    if not any_answered:
+        raise SystemExit("Nutrislice sent no menu calendars; refusing to overwrite existing files")
+    if all(loc["kind"] == "none" for loc in locations):
+        print("::notice::No UWM location has a menu posted (campus break?); publishing empty menus")
 
     # Drop day files and images that rolled out of the window.
     for root, _dirs, files in os.walk(menus_dir):
