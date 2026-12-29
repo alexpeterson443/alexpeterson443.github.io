@@ -10,6 +10,8 @@
   };
   var DIETS = ["Vegetarian", "Vegan"];
   var ALLERGENS = ["Milk", "Eggs", "Wheat", "Gluten", "Soy", "Peanuts", "Tree Nuts", "Fish", "Shellfish", "Sesame"];
+  var BREAK_NOTICE = "UWM has no menus posted for any dining spot right now, probably because of a campus break. " +
+    "Hours shown are the regular ones, so check with UWM Dining before you go.";
   var FAV_LABEL = "Favorites";
   var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
 
@@ -652,9 +654,10 @@
     var images = state.loc.images || [];
     el.dayTitle.textContent = state.loc.name || "";
 
-    var note = make("p", "boards-note",
-      "This spot posts a fixed menu board rather than a daily menu.");
-    el.boards.appendChild(note);
+    if (images.length) {
+      el.boards.appendChild(make("p", "boards-note",
+        "This spot posts a fixed menu board rather than a daily menu."));
+    }
 
     images.forEach(function (image) {
       var figure = make("figure", "board");
@@ -672,6 +675,11 @@
     }
   }
 
+  /** True over campus breaks, when UWM posts no menu for any spot. */
+  function nothingPosted() {
+    return state.index.locations.every(function (loc) { return loc.kind === "none"; });
+  }
+
   function selectLocation(slug) {
     var loc = findLocation(slug) || state.index.locations[0];
     state.loc = loc;
@@ -685,7 +693,7 @@
 
     if (loc.kind === "images" || !loc.dates.length) {
       setBoardMode(true);
-      showNotice("");
+      showNotice(nothingPosted() ? BREAK_NOTICE : "");
       renderBoards();
       return;
     }
