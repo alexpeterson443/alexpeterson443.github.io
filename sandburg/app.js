@@ -10,8 +10,6 @@
   };
   var DIETS = ["Vegetarian", "Vegan"];
   var ALLERGENS = ["Milk", "Eggs", "Wheat", "Gluten", "Soy", "Peanuts", "Tree Nuts", "Fish", "Shellfish", "Sesame"];
-  var BREAK_NOTICE = "UWM has no menus posted for any dining spot right now, probably because of a campus break. " +
-    "Hours shown are the regular ones, so check with UWM Dining before you go.";
   var FAV_LABEL = "Favorites";
   var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
 
@@ -19,7 +17,8 @@
   ["days", "meals", "menu", "search", "clearSearch", "dietChips", "allergenChips", "stationList",
    "stationBar", "rail", "filterToggle", "filterCount", "resetFilters", "prevDay", "nextDay",
    "todayJump", "dayTitle", "notice", "favNote", "summary", "updated", "status", "statusDot",
-   "statusText", "textSize", "location", "placeMeta", "boards", "dayBlock", "toolbar"]
+   "statusText", "textSize", "location", "placeMeta", "boards", "dayBlock", "toolbar",
+   "breakScreen", "breakTitle", "breakText"]
     .forEach(function (id) { el[id] = document.getElementById(id); });
 
   var state = {
@@ -680,6 +679,18 @@
     return state.index.locations.every(function (loc) { return loc.kind === "none"; });
   }
 
+  /** Full-page stand-in for the menu; only says "winter" between semesters. */
+  function showBreakScreen() {
+    var monthDay = centralParts().date.slice(5);
+    var winter = monthDay >= "12-20" || monthDay <= "01-25";
+    document.body.classList.add("on-break");
+    document.body.classList.toggle("is-winter", winter);
+    el.breakTitle.textContent = winter ? "Winter break" : "No menus right now";
+    el.breakText.textContent = "UWM has no dining menus posted right now. " +
+      "They'll show up here on their own once UWM posts them again.";
+    el.breakScreen.hidden = false;
+  }
+
   function selectLocation(slug) {
     var loc = findLocation(slug) || state.index.locations[0];
     state.loc = loc;
@@ -693,7 +704,7 @@
 
     if (loc.kind === "images" || !loc.dates.length) {
       setBoardMode(true);
-      showNotice(nothingPosted() ? BREAK_NOTICE : "");
+      showNotice("");
       renderBoards();
       return;
     }
@@ -822,6 +833,7 @@
       renderFilters();
       wireControls();
       el.updated.textContent = "Menu data pulled " + new Date(index.generated_at).toLocaleString() + ".";
+      if (nothingPosted()) { showBreakScreen(); return; }
       selectLocation(state.loc.slug);
     }).catch(function (err) {
       el.menu.textContent = "";

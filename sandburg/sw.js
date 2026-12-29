@@ -1,5 +1,5 @@
 /* Offline shell for UWM Eats. Bump CACHE when the shell changes. */
-var CACHE = "uwm-eats-v9";
+var CACHE = "uwm-eats-v10";
 var SHELL = ["./", "./index.html", "./style.css", "./app.js", "./icon.svg", "./manifest.webmanifest"];
 
 self.addEventListener("install", function (event) {

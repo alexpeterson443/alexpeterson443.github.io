@@ -38,6 +38,27 @@
     </div>
   </header>
 
+  <!-- Shown by app.js in place of everything below while UWM has no menus posted. -->
+  <main class="break" id="breakScreen" hidden>
+    <svg class="break-art" viewBox="0 0 240 170" aria-hidden="true">
+      <g class="break-snow">
+        <path d="M40 27v18M32 31.5l16 9M32 40.5l16-9"/>
+        <path d="M198 19v22M188.5 24.5l19 11M188.5 35.5l19-11"/>
+        <path d="M86 11v12M81 14l10 6M81 20l10-6"/>
+        <path d="M150 7v10M145.7 9.5l8.6 5M145.7 14.5l8.6-5"/>
+        <path d="M22 82v12M17 85l10 6M17 91l10-6"/>
+        <path d="M220 78v14M214 81.5l12 7M214 88.5l12-7"/>
+      </g>
+      <circle class="break-knob" cx="120" cy="54" r="8"/>
+      <path class="break-dome" d="M50 130a70 70 0 0 1 140 0z"/>
+      <path class="break-cap" d="M71 81a70 70 0 0 1 98 0c-5 11-15 11-20 2-6 15-20 15-26 2-7 13-20 13-26-1-6 9-20 9-26-3z"/>
+      <path class="break-plate" d="M34 130h172c0 9-8 15-18 15H52c-10 0-18-6-18-15z"/>
+    </svg>
+    <h1 id="breakTitle"></h1>
+    <p id="breakText"></p>
+    <a class="break-link" href="https://uwm.edu/dining/" rel="noopener">Check UWM Dining</a>
+  </main>
+
   <div class="shell">
     <aside class="rail" id="rail" aria-label="Filters and stations">
       <div class="rail-inner">
