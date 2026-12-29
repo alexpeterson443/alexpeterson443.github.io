@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T16:03:17+00:00",
+  "generated_at": "2026-12-29T19:07:17+00:00",
   "source": "https://uwm.nutrislice.com/",
   "locations": [
     {
@@ -22,13 +22,8 @@
         "snacks",
         "dinner"
       ],
-      "kind": "menu",
-      "dates": [
-        "2026-12-20",
-        "2026-12-21",
-        "2026-12-22",
-        "2026-12-23"
-      ]
+      "kind": "none",
+      "dates": []
     },
     {
       "slug": "cambridge-cafe",
@@ -50,13 +45,8 @@
         "dinner",
         "late-night"
       ],
-      "kind": "menu",
-      "dates": [
-        "2026-12-20",
-        "2026-12-21",
-        "2026-12-22",
-        "2026-12-23"
-      ]
+      "kind": "none",
+      "dates": []
     },
     {
       "slug": "union-station",
@@ -95,11 +85,8 @@
       "meals": [
         "daily"
       ],
-      "kind": "menu",
-      "dates": [
-        "2026-12-21",
-        "2026-12-22"
-      ]
+      "kind": "none",
+      "dates": []
     },
     {
       "slug": "grind-library",
@@ -298,25 +285,8 @@
       "meals": [
         "daily"
       ],
-      "kind": "images",
-      "dates": [],
-      "images": [
-        {
-          "src": "images/palm-gardens-1.png",
-          "alt": "Palm Gardens menu board 1",
-          "description": ""
-        },
-        {
-          "src": "images/palm-gardens-2.png",
-          "alt": "Palm Gardens menu board 2",
-          "description": ""
-        },
-        {
-          "src": "images/palm-gardens-3.png",
-          "alt": "Palm Gardens menu board 3",
-          "description": ""
-        }
-      ]
+      "kind": "none",
+      "dates": []
     },
     {
       "slug": "burger-king",
